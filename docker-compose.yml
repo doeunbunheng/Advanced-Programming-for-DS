@@ -1,0 +1,30 @@
+services:
+  khmer-spark-tts:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: khmer-spark-tts:latest
+    container_name: khmer-spark-tts
+    ports:
+      - "7860:7860"
+    volumes:
+      - ./pretrained_models:/app/pretrained_models:ro
+    environment:
+      MODEL_DIR: /app/pretrained_models/Spark-TTS-0.5B
+      SPARK_CODE_DIR: /app/Spark-TTS
+      DEVICE: cuda
+      PORT: "7860"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7860/')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 180s

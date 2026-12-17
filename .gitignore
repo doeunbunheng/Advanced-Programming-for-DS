@@ -1,0 +1,7 @@
+pretrained_models/
+*.wav
+*.parts/
+.dl/
+__pycache__/
+*.pyc
+.env
