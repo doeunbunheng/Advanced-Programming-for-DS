@@ -1,0 +1,6 @@
+.git
+.gitignore
+pretrained_models
+*.log
+__pycache__
+*.pyc
